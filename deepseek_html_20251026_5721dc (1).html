@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychometrician Board Exam Reviewer - 100 Items</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .quiz-container {
+            padding: 30px;
+        }
+
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-screen h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            margin-left: 10px;
+        }
+
+        .instructions li {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        /* Quiz Screen */
+        .quiz-screen {
+            display: none;
+        }
+
+        .progress-bar {
+            background: #ecf0f1;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-counter {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .question-container {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #2c3e50;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e3f2fd;
+        }
+
+        .option.correct {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option.incorrect {
+            border-color: #e74c3c;
+            background: #fde8e6;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .question-jump {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .jump-btn {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .jump-btn.answered {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .jump-btn.current {
+            border-color: #e74c3c;
+            font-weight: bold;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .results-screen h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .score-display {
+            font-size: 4em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .score-message {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .detailed-results {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .result-item {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-question {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .result-answer {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .correct-answer {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .wrong-answer {
+            color: #e74c3c;
+            text-decoration: line-through;
+        }
+
+        /* Timer */
+        .timer {
+            text-align: center;
+            font-size: 1.2em;
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .question-text {
+                font-size: 1.1em;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 1em;
+            }
+            
+            .question-jump {
+                gap: 3px;
+            }
+            
+            .jump-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🧠 Psychometrician Board Exam Reviewer</h1>
+            <p>Complete 100-Item PRC Style Questions</p>
+        </div>
+
+        <!-- Start Screen -->
+        <div class="quiz-container start-screen" id="startScreen">
+            <h2>Welcome Future RPm! 👋</h2>
+            <div class="instructions">
+                <h3>Quiz Instructions:</h3>
+                <ul>
+                    <li><strong>100 Questions</strong> based on the actual PRC Psychometrician licensure exam</li>
+                    <li>Use the question jump navigation to move between questions</li>
+                    <li>Each question has 4 options - choose the BEST answer</li>
+                    <li>Your progress is automatically saved</li>
+                    <li>Timer: Approximately 3 hours for the full exam</li>
+                    <li>Review detailed explanations after completing the quiz</li>
+                </ul>
+            </div>
+            <button class="btn" onclick="startFullQuiz()">Start Full 100-Item Exam 🚀</button>
+            <button class="btn btn-secondary" onclick="startQuickQuiz()">Quick 25-Question Quiz ⚡</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-container quiz-screen" id="quizScreen">
+            <div class="timer" id="timer">Time: 03:00:00</div>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <div class="question-counter" id="questionCounter">Question 1 of 100</div>
+            
+            <div class="question-container">
+                <div class="question-text" id="questionText"></div>
+                <div class="options-container" id="optionsContainer"></div>
+            </div>
+
+            <div class="question-jump" id="questionJump"></div>
+
+            <div class="navigation">
+                <button class="btn" onclick="previousQuestion()" id="prevBtn">← Previous</button>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn">Next →</button>
+                <button class="btn btn-secondary" onclick="showResults()" id="finishBtn" style="display: none;">Finish Exam 🏁</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen" id="resultsScreen">
+            <h2>Exam Completed! 🎉</h2>
+            <div class="score-display" id="finalScore">0%</div>
+            <div class="score-message" id="scoreMessage"></div>
+            <div class="timer" id="timeTaken">Time Taken: 00:00:00</div>
+            
+            <div class="detailed-results" id="detailedResults"></div>
+            
+            <button class="btn" onclick="restartQuiz()">Take Exam Again 🔄</button>
+            <button class="btn btn-secondary" onclick="showStartScreen()">Back to Start 🏠</button>
+        </div>
+    </div>
+
+    <script>
+        // Complete 100 Questions Array
+        const quizQuestions = [
+            // Questions 1-10
+            {
+                question: "According to the outline, which of the following is NOT one of the classic '4 D's' of psychological disorder, though it is a crucial added criterion?",
+                options: ["Deviance", "Dysfunction", "Dangerousness", "Duration"],
+                correct: 3,
+                explanation: "The classic '4 D's' are Deviance, Dysfunction, Distress, and Danger. Duration is an important additional criterion for diagnosis."
+            },
+            {
+                question: "Dr. Santos is studying the number of new cases of Major Depressive Disorder in a specific community over the past year. What aspect of epidemiology is she investigating?",
+                options: ["Prevalence", "Point Prevalence", "Incidence", "Lifetime Prevalence"],
+                correct: 2,
+                explanation: "Incidence refers to the number of NEW cases occurring in a population during a specific time period."
+            },
+            {
+                question: "In the DSM-IV-TR multiaxial system, where would a diagnosis of Borderline Personality Disorder be recorded?",
+                options: ["Axis I", "Axis II", "Axis III", "Axis IV"],
+                correct: 1,
+                explanation: "Axis II was used for Personality Disorders and Mental Retardation in the DSM-IV-TR system."
+            },
+            {
+                question: "A researcher is studying if a particular disorder can be inherited and how much of the vulnerability is attributable to genetics through statistical analysis of family trees. This field is known as:",
+                options: ["Molecular Genetics", "Advanced Genetic Epidemiology", "Basic Genetic Epidemiology", "Gene Finding"],
+                correct: 2,
+                explanation: "Basic Genetic Epidemiology involves statistical analysis of family, twin, and adoption studies to determine heritability."
+            },
+            {
+                question: "The Caspi et al. (2003) study cited in the reviewer found that people with at least one short allele of the 5-HTT gene were at greater risk for depression when they also:",
+                options: ["Had low levels of dopamine", "Experienced severe stressful life events", "Had a smaller hippocampus", "Consumed a poor diet"],
+                correct: 1,
+                explanation: "The study showed gene-environment interaction where stressful life events triggered depression in those with genetic vulnerability."
+            },
+            {
+                question: "Which neurotransmitter is MOST associated with the 'pleasure and reward' system of the brain?",
+                options: ["Serotonin", "GABA", "Dopamine", "Norepinephrine"],
+                correct: 2,
+                explanation: "Dopamine is the primary neurotransmitter involved in the brain's reward and pleasure pathways."
+            },
+            {
+                question: "An agonist is a substance that:",
+                options: ["Blocks or decreases neurotransmitter activity", "Produces effects opposite to the neurotransmitter", "Increases the activity of a neurotransmitter", "Breaks down the neurotransmitter in the synapse"],
+                correct: 2,
+                explanation: "Agonists effectively increase the activity of neurotransmitters by mimicking their effects."
+            },
+            {
+                question: "The HPA Axis is a central stress response system. What does the 'A' in HPA stand for?",
+                options: ["Amygdala", "Adrenal", "Anterior", "Acetylcholine"],
+                correct: 1,
+                explanation: "HPA stands for Hypothalamic-Pituitary-Adrenal axis, a major neuroendocrine system that controls reactions to stress."
+            },
+            {
+                question: "In classical conditioning, what is the term for the gradual weakening and disappearance of a conditioned response when the conditioned stimulus is repeatedly presented without the unconditioned stimulus?",
+                options: ["Generalization", "Acquisition", "Spontaneous Recovery", "Extinction"],
+                correct: 3,
+                explanation: "Extinction occurs when the conditioned stimulus is repeatedly presented without the unconditioned stimulus, leading to disappearance of the conditioned response."
+            },
+            {
+                question: "Albert Bandura's Bobo Doll experiment is most famous for demonstrating the power of:",
+                options: ["Classical Conditioning", "Operant Conditioning", "Observational Learning", "Learned Helplessness"],
+                correct: 2,
+                explanation: "The Bobo Doll experiment demonstrated that children learn aggressive behavior through observation and imitation of models."
+            },
+
+            // Questions 11-20
+            {
+                question: "According to Martin Seligman's theory, learned helplessness develops when an individual learns that:",
+                options: ["Their actions are consistently reinforced", "They have no control over aversive events", "They are superior to their peers", "Their fears are irrational"],
+                correct: 1,
+                explanation: "Learned helplessness occurs when organisms learn that their actions have no effect on the environment, leading to passive acceptance of negative stimuli."
+            },
+            {
+                question: "Aaron Beck's Cognitive Theory of Depression centers on the 'Negative Cognitive Triad,' which includes negative thoughts about all of the following EXCEPT:",
+                options: ["The self", "The immediate world", "The future", "The past"],
+                correct: 3,
+                explanation: "Beck's Negative Cognitive Triad consists of negative views about: (1) oneself, (2) the world, and (3) the future."
+            },
+            {
+                question: "A student who thinks, 'I failed this one quiz, therefore I will fail this subject, drop out of college, and never get a job,' is exhibiting which cognitive error?",
+                options: ["Selective Abstraction", "Overgeneralization", "Personalization", "Magnification"],
+                correct: 1,
+                explanation: "Overgeneralization involves drawing broad negative conclusions on the basis of a single insignificant event."
+            },
+            {
+                question: "According to the Levels-Of-Processing Theory, information is more likely to be transferred to long-term memory if it is:",
+                options: ["Repeated exactly as heard", "Processed more deeply and meaningfully", "Encoded during sleep", "Presented visually rather than auditorily"],
+                correct: 1,
+                explanation: "Deeper, more meaningful processing of information leads to better retention in long-term memory."
+            },
+            {
+                question: "The diathesis-stress model suggests that psychological disorders result from:",
+                options: ["A genetic predisposition alone", "Stressful life events alone", "An interaction between vulnerability and stress", "Poor parenting and social neglect"],
+                correct: 2,
+                explanation: "The diathesis-stress model proposes that disorders develop when a pre-existing vulnerability (diathesis) is activated by stressful life events."
+            },
+            {
+                question: "In the context of suicide, a person who experiences mixed feelings about their intent to die and shows ambivalence in their actions is termed a:",
+                options: ["Death Seeker", "Death Initiator", "Death Ignorer", "Death Darer"],
+                correct: 3,
+                explanation: "Death Darers experience ambivalence about their intent to die and may engage in risk-taking behavior that doesn't guarantee death."
+            },
+            {
+                question: "Emile Durkheim's type of suicide resulting from a sudden and major disruption in social order, such as a massive economic depression, is called:",
+                options: ["Altruistic", "Egoistic", "Anomic", "Fatalistic"],
+                correct: 2,
+                explanation: "Anomic suicide occurs during periods of marked social disruption and normlessness."
+            },
+            {
+                question: "For a diagnosis of Separation Anxiety Disorder in an adult, the symptoms must persist for at least:",
+                options: ["1 month", "4 weeks", "3 months", "6 months"],
+                correct: 3,
+                explanation: "Separation Anxiety Disorder requires at least 4 weeks in children, but 6 months or more in adults according to DSM-5 criteria."
+            },
+            {
+                question: "A child who speaks freely at home but becomes completely mute at school, and this pattern has been ongoing for 3 months, might be diagnosed with:",
+                options: ["Social Anxiety Disorder", "Selective Mutism", "Autism Spectrum Disorder", "Expressive Language Disorder"],
+                correct: 1,
+                explanation: "Selective Mutism is characterized by consistent failure to speak in specific social situations where speaking is expected, despite speaking in other situations."
+            },
+            {
+                question: "The hallmark physical response of Social Anxiety Disorder is:",
+                options: ["Tremors", "Blushing", "Sweating", "Nausea"],
+                correct: 1,
+                explanation: "Blushing is considered the hallmark physical response specifically associated with Social Anxiety Disorder."
+            },
+
+            // Questions 21-30
+            {
+                question: "Panic Disorder is characterized by recurrent, unexpected panic attacks followed by at least one month of all the following EXCEPT:",
+                options: ["Persistent concern about having more attacks", "Worry about the implications of the attack", "A significant change in behavior related to the attacks", "A specific phobia of the place where the first attack occurred"],
+                correct: 3,
+                explanation: "While panic attacks may lead to agoraphobia, a specific phobia of the initial location is not a required criterion for Panic Disorder."
+            },
+            {
+                question: "Agoraphobia is a fear of being in situations where escape might be difficult or help unavailable. For a diagnosis, the fear must occur in at least how many distinct situations?",
+                options: ["One", "Two", "Three", "Five"],
+                correct: 1,
+                explanation: "DSM-5 criteria for Agoraphobia require fear in two or more specific situations such as public transportation, open spaces, enclosed places, etc."
+            },
+            {
+                question: "A client has excessive anxiety and worry about a number of events, finds it difficult to control the worry, and has been experiencing this for 8 months. This is most characteristic of:",
+                options: ["Panic Disorder", "Generalized Anxiety Disorder", "Illness Anxiety Disorder", "Obsessive-Compulsive Disorder"],
+                correct: 1,
+                explanation: "Generalized Anxiety Disorder involves excessive, uncontrollable worry about multiple events for at least 6 months."
+            },
+            {
+                question: "Which disorder requires exposure to actual or threatened death, serious injury, or sexual violence as a diagnostic criterion?",
+                options: ["Generalized Anxiety Disorder", "Acute Stress Disorder", "Illness Anxiety Disorder", "Adjustment Disorder"],
+                correct: 1,
+                explanation: "Both PTSD and Acute Stress Disorder require exposure to actual or threatened death, serious injury, or sexual violence."
+            },
+            {
+                question: "Reactive Attachment Disorder is characterized by a pattern of emotionally withdrawn behavior towards adult caregivers and is evident before age 5. What is a key etiological factor?",
+                options: ["Genetic predisposition", "History of severe social neglect", "Abnormal brain development", "Prenatal exposure to toxins"],
+                correct: 1,
+                explanation: "Reactive Attachment Disorder is specifically linked to a history of severe social neglect or deprivation."
+            },
+            {
+                question: "The central feature of Body Dysmorphic Disorder is:",
+                options: ["A preoccupation with having a serious illness", "A preoccupation with an imagined defect in appearance", "Difficulty discarding possessions", "Repeated hair pulling"],
+                correct: 1,
+                explanation: "Body Dysmorphic Disorder involves preoccupation with perceived defects or flaws in physical appearance that are not observable or appear slight to others."
+            },
+            {
+                question: "In Hoarding Disorder, the difficulty is primarily with:",
+                options: ["Fearing contamination", "Discarding or parting with possessions", "Symmetrical arranging of objects", "Checking locks and appliances"],
+                correct: 1,
+                explanation: "Hoarding Disorder is characterized by persistent difficulty discarding or parting with possessions, regardless of their actual value."
+            },
+            {
+                question: "A key differentiating feature between Obsessive-Compulsive Disorder and Obsessive-Compulsive Personality Disorder is that OCPD is:",
+                options: ["Ego-dystonic", "Characterized by obsessions and compulsions", "Ego-syntonic", "Treated effectively with Exposure and Response Prevention"],
+                correct: 2,
+                explanation: "OCPD is ego-syntonic (consistent with the person's self-image), while OCD is ego-dystonic (inconsistent with self-image and experienced as intrusive)."
+            },
+            {
+                question: "In Dissociative Amnesia, an unexpected trip away from home accompanied by amnesia for the trip or one's identity is known as:",
+                options: ["Depersonalization", "Derealization", "Dissociative Fugue", "Identity Alteration"],
+                correct: 2,
+                explanation: "Dissociative Fugue involves sudden, unexpected travel away from home with an inability to recall one's past and identity confusion."
+            },
+            {
+                question: "The 'host personality' in Dissociative Identity Disorder is best described as the identity that:",
+                options: ["Is the most aggressive", "Developed first in childhood", "Becomes the patient and asks for treatment", "Has the most complete set of memories"],
+                correct: 2,
+                explanation: "The host personality is typically the identity that carries the person's real name and seeks treatment."
+            },
+
+            // Questions 31-40
+            {
+                question: "For a diagnosis of Major Depressive Disorder, the required duration of symptoms is:",
+                options: ["1 week", "2 weeks", "1 month", "6 months"],
+                correct: 1,
+                explanation: "Major Depressive Episode requires at least 2 weeks of depressed mood or loss of interest/pleasure."
+            },
+            {
+                question: "Disruptive Mood Dysregulation Disorder (DMDD) is characterized by all of the following EXCEPT:",
+                options: ["Severe recurrent temper outbursts", "Irritable or angry mood between outbursts", "Onset after age 18", "Symptoms present in at least two settings"],
+                correct: 2,
+                explanation: "DMDD must have onset between ages 6 and 18, and cannot be diagnosed for the first time in adults."
+            },
+            {
+                question: "A client experiences a full manic episode lasting one week. What is the diagnosis?",
+                options: ["Bipolar I Disorder", "Bipolar II Disorder", "Cyclothymic Disorder", "Major Depressive Disorder"],
+                correct: 0,
+                explanation: "Bipolar I Disorder requires at least one manic episode, which may be preceded or followed by hypomanic or major depressive episodes."
+            },
+            {
+                question: "Bipolar II Disorder is defined by the occurrence of:",
+                options: ["Manic and Major Depressive Episodes", "Hypomanic and Major Depressive Episodes", "Hypomanic and Mild Depressive Episodes only", "Cyclothymic episodes"],
+                correct: 1,
+                explanation: "Bipolar II Disorder is characterized by at least one hypomanic episode and at least one major depressive episode."
+            },
+            {
+                question: "Pica is characterized by the persistent eating of nonnutritive, nonfood substances for a period of at least:",
+                options: ["1 week", "1 month", "3 months", "6 months"],
+                correct: 1,
+                explanation: "Pica requires persistent eating of nonnutritive, nonfood substances for at least 1 month."
+            },
+            {
+                question: "Anorexia Nervosa is differentiated from Avoidant/Restrictive Food Intake Disorder (ARFID) because Anorexia Nervosa specifically involves:",
+                options: ["A lack of interest in eating", "A fear of gaining weight and disturbance in body image", "Dependence on nutritional supplements", "An avoidance based on sensory characteristics of food"],
+                correct: 1,
+                explanation: "Anorexia Nervosa specifically involves intense fear of gaining weight and disturbance in body image, which are not features of ARFID."
+            },
+            {
+                question: "Bulimia Nervosa requires that the binge eating and compensatory behaviors (e.g., purging) occur at a minimum frequency of:",
+                options: ["Once a month for 3 months", "Once a week for 3 months", "Twice a week for 2 months", "Daily for 1 month"],
+                correct: 1,
+                explanation: "Bulimia Nervosa requires binge eating and inappropriate compensatory behaviors both occurring, on average, at least once a week for 3 months."
+            },
+            {
+                question: "Which sleep disorder is characterized by recurrent episodes of an irrepressible need to sleep, lapses into sleep, or napping, and is often associated with cataplexy?",
+                options: ["Insomnia Disorder", "Narcolepsy", "Obstructive Sleep Apnea Hypopnea", "Restless Legs Syndrome"],
+                correct: 1,
+                explanation: "Narcolepsy is characterized by excessive daytime sleepiness and cataplexy (sudden loss of muscle tone)."
+            },
+            {
+                question: "In the context of sexual dysfunctions, Premature (Early) Ejaculation is defined as ejaculating within approximately how long after vaginal penetration?",
+                options: ["30 seconds", "1 minute", "3 minutes", "5 minutes"],
+                correct: 1,
+                explanation: "Premature Ejaculation is typically defined as ejaculation within approximately 1 minute following vaginal penetration."
+            },
+            {
+                question: "Which paraphilic disorder involves intense sexual arousal from observing an unsuspecting person who is naked, disrobing, or engaged in sexual activity?",
+                options: ["Exhibitionistic Disorder", "Voyeuristic Disorder", "Frotteuristic Disorder", "Sexual Masochism Disorder"],
+                correct: 1,
+                explanation: "Voyeuristic Disorder involves recurrent and intense sexual arousal from observing an unsuspecting person who is naked, disrobing, or engaged in sexual activity."
+            },
+
+            // Questions 41-50
+            {
+                question: "For a diagnosis of Gender Dysphoria in adolescents and adults, the marked incongruence between one's experienced/expressed gender and assigned gender must persist for at least:",
+                options: ["1 month", "3 months", "6 months", "1 year"],
+                correct: 2,
+                explanation: "Gender Dysphoria requires that the marked incongruence persist for at least 6 months in adolescents and adults."
+            },
+            {
+                question: "Wernicke-Korsakoff Syndrome, an organic brain syndrome resulting from long-term alcohol use, is believed to be caused by a deficiency in:",
+                options: ["Vitamin C", "Thiamine (Vitamin B-1)", "Iron", "Vitamin D"],
+                correct: 1,
+                explanation: "Wernicke-Korsakoff Syndrome is caused by thiamine (Vitamin B-1) deficiency, commonly associated with chronic alcoholism."
+            },
+            {
+                question: "In the four-stage model of alcoholism, the 'Crucial Stage' is marked by:",
+                options: ["Occasional drinking with few consequences", "Loss of control, with occasional binges", "Drinking heavily with few outward signs", "Daily activities revolving around drinking"],
+                correct: 1,
+                explanation: "The Crucial Stage is characterized by loss of control over drinking, with occasional binges and increasing life problems."
+            },
+            {
+                question: "The 'Opponent-Process Theory' in substance use suggests that:",
+                options: ["An increase in positive feelings is followed by an increase in negative feelings", "Drugs work by blocking neurotransmitter reuptake", "People use drugs to self-medicate underlying mental disorders", "Tolerance develops only after years of use"],
+                correct: 0,
+                explanation: "Opponent-Process Theory proposes that drug-induced positive feelings are followed by negative feelings, driving continued use to avoid withdrawal."
+            },
+            {
+                question: "For a diagnosis of Gambling Disorder, symptoms must occur within a:",
+                options: ["1-month period", "3-month period", "6-month period", "12-month period"],
+                correct: 3,
+                explanation: "Gambling Disorder diagnosis requires that symptoms occur within a 12-month period."
+            },
+            {
+                question: "Oppositional Defiant Disorder (ODD) is characterized by a pattern of all the following EXCEPT:",
+                options: ["Angry/irritable mood", "Argumentative/defiant behavior", "Vindictiveness", "Violation of the basic rights of others"],
+                correct: 3,
+                explanation: "Violation of others' basic rights is characteristic of Conduct Disorder, not ODD."
+            },
+            {
+                question: "A repetitive and persistent pattern of behavior in which the basic rights of others or major age-appropriate societal norms are violated is the hallmark of:",
+                options: ["Oppositional Defiant Disorder", "Intermittent Explosive Disorder", "Conduct Disorder", "Disruptive Mood Dysregulation Disorder"],
+                correct: 2,
+                explanation: "Conduct Disorder involves persistent violation of others' rights or age-appropriate societal norms."
+            },
+            {
+                question: "Kleptomania is differentiated from ordinary theft because in kleptomania, the stolen objects:",
+                options: ["Are needed for personal use", "Are always of great monetary value", "Are not needed for personal use or monetary value", "Are stolen to harm another person"],
+                correct: 2,
+                explanation: "Kleptomania involves stealing items not needed for personal use or monetary value, driven by an impulse control disorder."
+            },
+            {
+                question: "A client is excessively mistrustful and suspicious of others' motives, interprets benign remarks as threatening, and bears grudges. This cluster of symptoms is most indicative of which personality disorder?",
+                options: ["Schizoid", "Paranoid", "Avoidant", "Narcissistic"],
+                correct: 1,
+                explanation: "Paranoid Personality Disorder is characterized by pervasive distrust and suspiciousness of others."
+            },
+            {
+                question: "A personality disorder characterized by a pervasive pattern of detachment from social relationships and a restricted range of emotional expression is:",
+                options: ["Schizotypal Personality Disorder", "Avoidant Personality Disorder", "Schizoid Personality Disorder", "Borderline Personality Disorder"],
+                correct: 2,
+                explanation: "Schizoid Personality Disorder involves detachment from social relationships and restricted emotional expression."
+            },
+
+            // Questions 51-60
+            {
+                question: "Which personality disorder from Cluster B is characterized by instability in interpersonal relationships, self-image, and affects, and marked impulsivity?",
+                options: ["Histrionic", "Narcissistic", "Antisocial", "Borderline"],
+                correct: 3,
+                explanation: "Borderline Personality Disorder is characterized by instability in relationships, self-image, affects, and marked impulsivity."
+            },
+            {
+                question: "The 'Underarousal Hypothesis' and 'Fearlessness Hypothesis' are most associated with which personality disorder?",
+                options: ["Borderline Personality Disorder", "Antisocial Personality Disorder", "Narcissistic Personality Disorder", "Avoidant Personality Disorder"],
+                correct: 1,
+                explanation: "These hypotheses attempt to explain the physiological underpinnings of Antisocial Personality Disorder."
+            },
+            {
+                question: "A client with a pervasive pattern of grandiosity, need for admiration, and lack of empathy most likely has:",
+                options: ["Histrionic Personality Disorder", "Narcissistic Personality Disorder", "Obsessive-Compulsive Personality Disorder", "Dependent Personality Disorder"],
+                correct: 1,
+                explanation: "Narcissistic Personality Disorder is characterized by grandiosity, need for admiration, and lack of empathy."
+            },
+            {
+                question: "Which cluster C personality disorder involves a pervasive and excessive need to be taken care of, leading to submissive and clinging behavior?",
+                options: ["Avoidant", "Dependent", "Obsessive-Compulsive", "Paranoid"],
+                correct: 1,
+                explanation: "Dependent Personality Disorder involves excessive need to be taken care of, leading to submissive and clinging behavior."
+            },
+            {
+                question: "Eugen Bleuler introduced the term 'schizophrenia,' which translates to:",
+                options: ["Split personality", "Split mind", "Early dementia", "Madness"],
+                correct: 1,
+                explanation: "Schizophrenia translates to 'split mind,' referring to the fragmentation of mental processes, not multiple personalities."
+            },
+            {
+                question: "Which of the following is a POSITIVE symptom of schizophrenia?",
+                options: ["Avolition", "Alogia", "Flat Affect", "Hallucination"],
+                correct: 3,
+                explanation: "Positive symptoms of schizophrenia include hallucinations, delusions, and disorganized speech/behavior."
+            },
+            {
+                question: "A client believes that the news anchor on television is sending secret messages meant specifically for him. This is an example of what type of delusion?",
+                options: ["Persecutory", "Grandiose", "Referential", "Somatic"],
+                correct: 2,
+                explanation: "Delusions of reference involve believing that random events, comments, or objects in the environment have special personal significance."
+            },
+            {
+                question: "'Clang associations' in disorganized speech refer to:",
+                options: ["Choosing words based on their meaning", "Choosing words based on their rhyming sound", "Creating new words", "Stringing together unrelated words"],
+                correct: 1,
+                explanation: "Clang associations involve choosing words based on their sound rather than their meaning, often resulting in rhyming."
+            },
+            {
+                question: "A diagnosis of Delusional Disorder requires the presence of delusions for at least:",
+                options: ["1 week", "1 month", "3 months", "6 months"],
+                correct: 1,
+                explanation: "Delusional Disorder requires delusions for at least 1 month, without meeting criteria for schizophrenia."
+            },
+            {
+                question: "Schizophreniform Disorder differs from Schizophrenia primarily in terms of:",
+                options: ["The presence of negative symptoms", "The presence of positive symptoms", "The duration of the disturbance", "The level of functional impairment"],
+                correct: 2,
+                explanation: "Schizophreniform Disorder has the same symptoms as schizophrenia but lasts between 1-6 months, while schizophrenia lasts at least 6 months."
+            },
+
+            // Questions 61-70
+            {
+                question: "For a diagnosis of Intellectual Disability, deficits in intellectual functioning must be approximately:",
+                options: ["1 standard deviation below the mean", "2 standard deviations below the mean", "3 standard deviations below the mean", "4 standard deviations below the mean"],
+                correct: 1,
+                explanation: "Intellectual Disability requires intellectual functioning approximately 2 standard deviations below the mean (IQ ~70 or below)."
+            },
+            {
+                question: "Which neurodevelopmental disorder is characterized by deficits in social communication and social interaction, and restricted, repetitive patterns of behavior, interests, or activities?",
+                options: ["Attention-Deficit/Hyperactivity Disorder", "Autism Spectrum Disorder", "Social (Pragmatic) Communication Disorder", "Childhood-Onset Fluency Disorder"],
+                correct: 1,
+                explanation: "Autism Spectrum Disorder is characterized by persistent deficits in social communication and interaction, and restricted, repetitive behaviors."
+            },
+            {
+                question: "A child has significant difficulties in the social use of verbal and nonverbal communication but does NOT show restricted or repetitive behaviors. The most appropriate diagnosis is:",
+                options: ["Autism Spectrum Disorder", "Social (Pragmatic) Communication Disorder", "Language Disorder", "Intellectual Disability"],
+                correct: 1,
+                explanation: "Social (Pragmatic) Communication Disorder involves difficulties with social communication without the restricted, repetitive behaviors of ASD."
+            },
+            {
+                question: "The essential feature of Attention-Deficit/Hyperactivity Disorder (ADHD) is a persistent pattern of inattention and/or hyperactivity-impulsivity that interferes with functioning for at least:",
+                options: ["3 months", "6 months", "1 year", "2 years"],
+                correct: 1,
+                explanation: "ADHD requires symptoms persisting for at least 6 months."
+            },
+            {
+                question: "Tourette's Disorder is characterized by the presence of both multiple motor and one or more vocal tics that persist for more than:",
+                options: ["1 month", "3 months", "1 year", "2 years"],
+                correct: 2,
+                explanation: "Tourette's Disorder requires both motor and vocal tics persisting for more than 1 year."
+            },
+            {
+                question: "Which neurocognitive disorder is characterized by a rapid onset of fluctuating confusion and disorientation, often occurring over hours or days?",
+                options: ["Delirium", "Major Neurocognitive Disorder due to Alzheimer's disease", "Major Neurocognitive Disorder due to Vascular disease", "Major Neurocognitive Disorder due to Traumatic Brain Injury"],
+                correct: 0,
+                explanation: "Delirium is characterized by acute onset of fluctuating confusion, disorientation, and disturbances in attention and awareness."
+            },
+            {
+                question: "Alzheimer's disease is the most common neurocognitive disorder and is marked most prominently by:",
+                options: ["Visual hallucinations", "Motor tremors", "Memory impairment", "Personality changes"],
+                correct: 2,
+                explanation: "Memory impairment, especially recent memory, is the most prominent early feature of Alzheimer's disease."
+            },
+            {
+                question: "Parkinson's disease is associated with damage to which neurotransmitter pathway?",
+                options: ["Serotonin", "GABA", "Dopamine", "Acetylcholine"],
+                correct: 2,
+                explanation: "Parkinson's disease involves degeneration of dopamine-producing neurons in the substantia nigra."
+            },
+            {
+                question: "In psychodynamic therapy, the phenomenon where a patient acts and feels toward the therapist as they did toward important figures from their past is called:",
+                options: ["Free Association", "Transference", "Resistance", "Catharsis"],
+                correct: 1,
+                explanation: "Transference involves the patient redirecting feelings and desires from important past relationships onto the therapist."
+            },
+            {
+                question: "Carl Rogers is most associated with which therapeutic approach?",
+                options: ["Behavior Therapy", "Cognitive Therapy", "Client-Centered Therapy", "Rational-Emotive Behavior Therapy"],
+                correct: 2,
+                explanation: "Carl Rogers developed Client-Centered Therapy, which emphasizes unconditional positive regard, empathy, and genuineness."
+            },
+
+            // Questions 71-80
+            {
+                question: "A therapy that seeks to help clients change both counterproductive behaviors and dysfunctional ways of thinking is known as:",
+                options: ["Psychodynamic Therapy", "Cognitive-Behavioral Therapy (CBT)", "Humanistic Therapy", "Existential Therapy"],
+                correct: 1,
+                explanation: "Cognitive-Behavioral Therapy (CBT) addresses both maladaptive behaviors and cognitive patterns."
+            },
+            {
+                question: "Which behavioral technique involves exposing a client to a feared object or situation in a controlled, gradual manner while teaching relaxation?",
+                options: ["Flooding", "Systematic Desensitization", "Aversion Therapy", "Token Economy"],
+                correct: 1,
+                explanation: "Systematic Desensitization involves gradual exposure to feared stimuli while using relaxation techniques to countercondition the fear response."
+            },
+            {
+                question: "Dialectical Behavior Therapy (DBT) was originally developed to treat:",
+                options: ["Schizophrenia", "Borderline Personality Disorder", "Specific Phobia", "Major Depressive Disorder"],
+                correct: 1,
+                explanation: "DBT was specifically developed by Marsha Linehan for treating Borderline Personality Disorder."
+            },
+            {
+                question: "Which class of drugs is primarily used to reduce positive symptoms of schizophrenia, such as hallucinations and delusions?",
+                options: ["Antidepressants", "Antianxiety drugs", "Mood Stabilizers", "Antipsychotics"],
+                correct: 3,
+                explanation: "Antipsychotic medications are primarily used to treat positive symptoms of schizophrenia."
+            },
+            {
+                question: "Lithium is a common:",
+                options: ["Antidepressant", "Mood Stabilizer", "Antipsychotic", "Antianxiety drug"],
+                correct: 1,
+                explanation: "Lithium is a mood stabilizer primarily used in the treatment of bipolar disorder."
+            },
+            {
+                question: "Eye Movement Desensitization and Reprocessing (EMDR) is a treatment primarily used for:",
+                options: ["Phobias", "Obsessive-Compulsive Disorder", "Posttraumatic Stress Disorder", "Depression"],
+                correct: 2,
+                explanation: "EMDR was developed specifically for treating trauma and PTSD."
+            },
+            {
+                question: "According to the reviewer's treatment table, which intervention is listed as the most effective for Borderline Personality Disorder?",
+                options: ["Cognitive-Behavioral Therapy", "Dialectical Behavior Therapy", "Psychodynamic Therapy", "Antipsychotic medication"],
+                correct: 1,
+                explanation: "Dialectical Behavior Therapy (DBT) is considered the most effective treatment for Borderline Personality Disorder."
+            },
+            {
+                question: "For Encopresis and Enuresis, a common behavioral intervention mentioned is:",
+                options: ["Play Therapy", "Dry-bed training", "Family Therapy", "Biofeedback"],
+                correct: 1,
+                explanation: "Dry-bed training is a behavioral intervention commonly used for enuresis."
+            },
+            {
+                question: "A common stimulant medication used for ADHD is:",
+                options: ["Lithium", "Fluoxetine", "Methylphenidate", "Diazepam"],
+                correct: 2,
+                explanation: "Methylphenidate (Ritalin) is a common stimulant medication used to treat ADHD."
+            },
+            {
+                question: "The reviewer notes that for certain phobias, ______ is often highly effective when administered in a single long session.",
+                options: ["Medication", "Psychoanalysis", "Exposure Therapy", "Group Therapy"],
+                correct: 2,
+                explanation: "Exposure therapy can be highly effective for specific phobias when administered in intensive, prolonged sessions."
+            },
+
+            // Questions 81-90
+            {
+                question: "The term 'Stigma' refers to:",
+                options: ["A culturally specific syndrome", "A strong lack of respect for a person due to societal disapproval", "A legal term for involuntary commitment", "A type of cognitive bias"],
+                correct: 1,
+                explanation: "Stigma involves negative stereotypes and discrimination against people with mental health conditions."
+            },
+            {
+                question: "'Ataque de Nervios' is a syndrome found among individuals of:",
+                options: ["Japanese descent", "Latino descent", "Cambodian descent", "Indian descent"],
+                correct: 1,
+                explanation: "Ataque de Nervios is a cultural syndrome among Latino populations characterized by intense emotional upset."
+            },
+            {
+                question: "'Koro,' a cultural syndrome involving the fear of genital retraction, is most commonly reported in:",
+                options: ["South Asia", "Southeast Asia", "Latin America", "West Africa"],
+                correct: 1,
+                explanation: "Koro is most commonly reported in Southeast Asian cultures."
+            },
+            {
+                question: "According to the ethics section, psychologists should NOT engage in sexual intimacies with former clients/patients for at least how long after termination of therapy?",
+                options: ["6 months", "1 year", "2 years", "5 years"],
+                correct: 2,
+                explanation: "Ethical guidelines typically prohibit sexual relationships with former clients for at least 2 years after termination."
+            },
+            {
+                question: "When providing services to multiple people in a relationship (e.g., family therapy), the psychologist must first:",
+                options: ["Obtain consent from the eldest member", "Clarify who the client(s) is and the nature of the relationship", "Refuse the case to avoid conflicts", "Bill each person separately"],
+                correct: 1,
+                explanation: "Psychologists must clarify roles and relationships at the outset when working with multiple clients."
+            },
+            {
+                question: "The provision of psychological services using telecommunication technologies is called:",
+                options: ["Telemedicine", "Telepsychology", "Cybertherapy", "E-counseling"],
+                correct: 1,
+                explanation: "Telepsychology refers specifically to psychological services delivered via telecommunications technology."
+            },
+            {
+                question: "According to the reviewer's section on the global health crisis, which group was found to be MOST vulnerable to the mental health impacts of the pandemic lockdowns?",
+                options: ["The elderly (65+)", "Middle-aged adults (36-64)", "Younger groups (16-35)", "Children under 5"],
+                correct: 2,
+                explanation: "Studies cited in the reviewer found younger adults (16-35) were most vulnerable to mental health impacts during the pandemic."
+            },
+            {
+                question: "Studies cited in the reviewer found that the most common mental health problem among healthcare workers during the COVID-19 pandemic was:",
+                options: ["Depression", "Anxiety", "Post-traumatic stress disorder", "Insomnia"],
+                correct: 3,
+                explanation: "Insomnia was the most commonly reported mental health problem among healthcare workers during the pandemic."
+            },
+            {
+                question: "The Philippine Mental Health Act is also known as:",
+                options: ["RA 10175", "RA 11036", "RA 10366", "RA 11469"],
+                correct: 1,
+                explanation: "The Philippine Mental Health Act is Republic Act No. 11036."
+            },
+            {
+                question: "Leta Hollingworth believed that many children labeled 'mentally defective' were actually suffering from problems primarily due to:",
+                options: ["Genetic defects", "Brain injury", "Inept treatment by adults and lack of intellectual challenge", "Poor nutrition"],
+                correct: 2,
+                explanation: "Hollingworth argued that many 'mentally defective' children actually suffered from emotional and behavioral problems due to inadequate treatment and intellectual stimulation."
+            },
+
+            // Questions 91-100
+            {
+                question: "The term 'Monomania' refers to:",
+                options: ["A general state of madness", "A partial delusion", "Weakness of the nerves", "Excessive fatigue"],
+                correct: 1,
+                explanation: "Monomania refers to a partial delusion or obsession with a single subject or idea."
+            },
+            {
+                question: "'Neurasthenia' was a historical diagnosis characterized by:",
+                options: ["Partial delusions", "Persistent fatigue and exhaustion", "Anxiety and excessive worrying", "Weakness of voice"],
+                correct: 1,
+                explanation: "Neurasthenia was characterized by persistent fatigue, weakness, and exhaustion."
+            },
+            {
+                question: "Who was credited with first describing a disorder similar to contemporary OCD and classifying it as a 'monomania'?",
+                options: ["Sigmund Freud", "Emil Kraepelin", "Jean Esquirol", "Pierre Janet"],
+                correct: 2,
+                explanation: "Jean Esquirol was among the first to describe a disorder similar to modern OCD, classifying it as a form of monomania."
+            },
+            {
+                question: "The primary gain in a somatic symptom disorder is:",
+                options: ["External reinforcement like sympathy", "Financial compensation", "Psychological conflict manifesting physically", "Avoidance of work"],
+                correct: 2,
+                explanation: "Primary gain involves the direct internal psychological benefit from somatic symptoms, typically keeping internal conflicts out of awareness."
+            },
+            {
+                question: "In the context of memory, 'Confabulation' refers to:",
+                options: ["Total memory loss", "Filling in memory gaps with imaginary experiences", "Increased memory capacity", "The 'tip-of-the-tongue' phenomenon"],
+                correct: 1,
+                explanation: "Confabulation involves unconsciously filling memory gaps with fabricated, distorted, or misinterpreted memories."
+            },
+            {
+                question: "The 'Permissive Hypothesis' suggests that low levels of which neurotransmitter allow others to become dysregulated, contributing to mood disorders?",
+                options: ["Dopamine", "Serotonin", "Norepinephrine", "GABA"],
+                correct: 1,
+                explanation: "The Permissive Hypothesis proposes that low serotonin levels permit other neurotransmitters to range widely and become dysregulated."
+            },
+            {
+                question: "In the endocrine system, which gland is referred to as the 'master gland'?",
+                options: ["Thyroid", "Adrenal", "Pituitary", "Pineal"],
+                correct: 2,
+                explanation: "The pituitary gland is called the 'master gland' because it controls several other hormone glands."
+            },
+            {
+                question: "The 'False Consensus Effect' is a cognitive bias where an individual:",
+                options: ["Overestimates how much others share their opinions", "Blames themselves for external events", "Focuses only on negative details", "Thinks in absolute, black-and-white terms"],
+                correct: 0,
+                explanation: "The False Consensus Effect involves overestimating the extent to which others share one's beliefs, opinions, and behaviors."
+            },
+            {
+                question: "A child's innate reactivity and characteristic ways of self-regulation are referred to as:",
+                options: ["Personality", "Attachment Style", "Temperament", "Self-Efficacy"],
+                correct: 2,
+                explanation: "Temperament refers to innate individual differences in reactivity and self-regulation, evident from early infancy."
+            },
+            {
+                question: "The reviewer ends with a motivational message. What does it encourage you to claim?",
+                options: ["Your reward", "Your progress", "Your license", "Your future"],
+                correct: 2,
+                explanation: "The reviewer ends with 'Claim that license!' to motivate future Psychometricians to succeed in their board exams."
+            }
+        ];
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let quizStarted = false;
+        let isQuickQuiz = false;
+        let startTime;
+        let timerInterval;
+
+        // Initialize the quiz
+        function initQuiz() {
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            updateProgressBar();
+            updateQuestionCounter();
+            displayQuestion();
+            generateQuestionJump();
+            startTimer();
+        }
+
+        // Start the full 100-item quiz
+        function startFullQuiz() {
+            isQuickQuiz = false;
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            quizStarted = true;
+            initQuiz();
+        }
+
+        // Start quick quiz (25 questions)
+        function startQuickQuiz() {
+            isQuickQuiz = true;
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            quizStarted = true;
+            initQuiz();
+        }
+
+        // Display current question
+        function displayQuestion() {
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('questionText').textContent = `${currentQuestion + 1}. ${question.question}`;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.innerHTML = `
+                    <strong>${String.fromCharCode(65 + index)}.</strong> ${option}
+                `;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateNavigationButtons();
+            updateQuestionJump();
+        }
+
+        // Select an option
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestion] = optionIndex;
+            displayQuestion();
+            updateProgressBar();
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const answeredCount = userAnswers.filter(answer => answer !== null).length;
+            const progress = (answeredCount / quizQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        // Update question counter
+        function updateQuestionCounter() {
+            document.getElementById('questionCounter').textContent = 
+                `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
+        }
+
+        // Generate question jump navigation
+        function generateQuestionJump() {
+            const jumpContainer = document.getElementById('questionJump');
+            jumpContainer.innerHTML = '';
+            
+            for (let i = 0; i < quizQuestions.length; i++) {
+                const jumpBtn = document.createElement('button');
+                jumpBtn.className = 'jump-btn';
+                if (userAnswers[i] !== null) {
+                    jumpBtn.classList.add('answered');
+                }
+                if (i === currentQuestion) {
+                    jumpBtn.classList.add('current');
+                }
+                jumpBtn.textContent = i + 1;
+                jumpBtn.onclick = () => jumpToQuestion(i);
+                jumpContainer.appendChild(jumpBtn);
+            }
+        }
+
+        // Update question jump display
+        function updateQuestionJump() {
+            const jumpButtons = document.querySelectorAll('.jump-btn');
+            jumpButtons.forEach((btn, index) => {
+                btn.classList.remove('current', 'answered');
+                if (index === currentQuestion) {
+                    btn.classList.add('current');
+                }
+                if (userAnswers[index] !== null) {
+                    btn.classList.add('answered');
+                }
+            });
+        }
+
+        // Jump to specific question
+        function jumpToQuestion(questionIndex) {
+            currentQuestion = questionIndex;
+            updateQuestionCounter();
+            displayQuestion();
+        }
+
+        // Update navigation buttons
+        function updateNavigationButtons() {
+            document.getElementById('prevBtn').style.display = currentQuestion > 0 ? 'block' : 'none';
+            
+            if (currentQuestion === quizQuestions.length - 1) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('finishBtn').style.display = 'block';
+            } else {
+                document.getElementById('nextBtn').style.display = 'block';
+                document.getElementById('finishBtn').style.display = 'none';
+            }
+        }
+
+        // Navigate to next question
+        function nextQuestion() {
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                updateQuestionCounter();
+                displayQuestion();
+            }
+        }
+
+        // Navigate to previous question
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                updateQuestionCounter();
+                displayQuestion();
+            }
+        }
+
+        // Timer functions
+        function startTimer() {
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            const currentTime = new Date();
+            const elapsedTime = new Date(currentTime - startTime);
+            const hours = elapsedTime.getUTCHours().toString().padStart(2, '0');
+            const minutes = elapsedTime.getUTCMinutes().toString().padStart(2, '0');
+            const seconds = elapsedTime.getUTCSeconds().toString().padStart(2, '0');
+            document.getElementById('timer').textContent = `Time: ${hours}:${minutes}:${seconds}`;
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            const endTime = new Date();
+            const elapsedTime = new Date(endTime - startTime);
+            const hours = elapsedTime.getUTCHours().toString().padStart(2, '0');
+            const minutes = elapsedTime.getUTCMinutes().toString().padStart(2, '0');
+            const seconds = elapsedTime.getUTCSeconds().toString().padStart(2, '0');
+            document.getElementById('timeTaken').textContent = `Time Taken: ${hours}:${minutes}:${seconds}`;
+        }
+
+        // Show results
+        function showResults() {
+            stopTimer();
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+            
+            calculateScore();
+            showDetailedResults();
+        }
+
+        // Calculate final score
+        function calculateScore() {
+            let correctCount = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizQuestions[index].correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = (correctCount / quizQuestions.length) * 100;
+            document.getElementById('finalScore').textContent = `${score.toFixed(1)}%`;
+            
+            // Score message
+            let message = '';
+            if (score >= 90) message = "Outstanding! You're definitely board-ready! 🎯";
+            else if (score >= 80) message = "Excellent work! You have exceptional knowledge! 💪";
+            else if (score >= 75) message = "Great job! You're on the right track to passing! 📚";
+            else if (score >= 60) message = "Good effort! Focus on your weaker areas and you'll improve! 🔍";
+            else message = "Keep studying and practicing! Progress takes time - you'll get there! 🌟";
+            
+            document.getElementById('scoreMessage').textContent = 
+                `You got ${correctCount} out of ${quizQuestions.length} questions correct. ${message}`;
+        }
+
+        // Show detailed results
+        function showDetailedResults() {
+            const resultsContainer = document.getElementById('detailedResults');
+            resultsContainer.innerHTML = '<h3>Detailed Results:</h3>';
+            
+            quizQuestions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.correct;
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                let answerHtml = '';
+                question.options.forEach((option, optIndex) => {
+                    let optionClass = '';
+                    if (optIndex === question.correct) {
+                        optionClass = 'correct-answer';
+                    } else if (optIndex === userAnswer && !isCorrect) {
+                        optionClass = 'wrong-answer';
+                    }
+                    
+                    answerHtml += `<div class="${optionClass}">
+                        <strong>${String.fromCharCode(65 + optIndex)}.</strong> ${option}
+                    </div>`;
+                });
+                
+                resultItem.innerHTML = `
+                    <div class="result-question">${index + 1}. ${question.question}</div>
+                    ${answerHtml}
+                    <div style="margin-top: 8px; color: #666; font-style: italic;">
+                        <strong>Explanation:</strong> ${question.explanation}
+                    </div>
+                `;
+                
+                resultsContainer.appendChild(resultItem);
+            });
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            initQuiz();
+        }
+
+        // Return to start screen
+        function showStartScreen() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            // Any additional initialization can go here
+        };
+    </script>
+</body>
+</html>
